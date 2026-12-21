@@ -38,7 +38,8 @@ research. Do not equate independent thinking with absence of institutional suppo
 - `assets/data/news.json` — Easy-to-edit homepage news/update feed.
 - `assets/bibliography/your_paper.bib` — BibTeX source for publications.
 - `assets/img/` — Images (headshot + publication thumbnails).
-- `assets/img/mark.svg` — Shared header mark and favicon.
+- `assets/img/coaster.png` — Shared 192 × 192 header image and favicon.
+- `cv/index.html` — Links to the current PDF in `assets/pdf/` for viewing and download.
 - `news/index.html` — Complete static news archive.
 
 ## Local Preview
@@ -117,6 +118,9 @@ Steps:
 
 3) For each card:
    - Use the full paper title in the `<h3>`.
+   - Keep `pub-authors` static in both views. Display Prakhar first except on
+     Perceptual Taxonomy, where he is co-last. Preserve the paper’s original
+     author order in the BibTeX entry.
    - If published, add a venue line:
      ```html
      <p class="pub-meta"><span class="pub-venue">ICCV 2025</span></p>

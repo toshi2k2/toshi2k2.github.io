@@ -3169,17 +3169,6 @@ html[data-theme="dark"] .impact-number {
   font-weight: 750;
 }
 
-.publications-page .cofirst-order {
-  display: inline-block;
-  transform-origin: center;
-  transition: opacity 0.16s ease, transform 0.16s ease;
-}
-
-.publications-page .cofirst-order.is-flipping {
-  opacity: 0;
-  transform: translateY(-0.16em) scale(0.985);
-}
-
 .publications-page .pub-details {
   margin-top: 0.45rem;
 }
@@ -3825,9 +3814,10 @@ html[data-theme="dark"] .site-header {
 
 .site-title::before {
   content: "";
-  width: 1.5rem;
-  height: 1.7rem;
-  background: url("/assets/img/mark.svg") center / contain no-repeat;
+  width: 2.3rem;
+  height: 2.3rem;
+  flex: none;
+  background: url("/assets/img/coaster.png") center / contain no-repeat;
 }
 
 .site-nav ul {
@@ -4424,8 +4414,8 @@ body.home-academic .intro-copy h1#intro-title {
   }
 
   .site-title::before {
-    width: 1.15rem;
-    height: 1.3rem;
+    width: 1.4rem;
+    height: 1.4rem;
   }
 
   .profile-links {
@@ -4452,14 +4442,5 @@ body.home-academic .intro-copy h1#intro-title {
   .talk-item,
   .press-card {
     transition: none;
-  }
-
-  .publications-page .cofirst-order {
-    transition: none;
-  }
-
-  .publications-page .cofirst-order.is-flipping {
-    opacity: 1;
-    transform: none;
   }
 }
