@@ -25,10 +25,10 @@ research. Do not equate independent thinking with absence of institutional suppo
 
 ## Structure
 
-- `index.html` — Home page (hero, featured work, visibility, news, etc.).
+- `index.html` — Research profile, highlights, selected publications, research themes and talks.
 - `research/index.html` — Research stack + ideas.
 - `publications/index.html` — Publications with thematic/chronological toggle + BibTeX modal.
-- `misc/index.html` — Talks, leadership, and press in one consolidated page.
+- `misc/index.html` — Talks, community and press, linked as Talks in the header.
 - `contact/index.html` — Contact information.
 - `roadmap/index.html`, `talks/index.html`, `leadership/index.html`, and
   `press/index.html` — Compatibility routes to the consolidated sections.
@@ -38,11 +38,8 @@ research. Do not equate independent thinking with absence of institutional suppo
 - `assets/data/news.json` — Easy-to-edit homepage news/update feed.
 - `assets/bibliography/your_paper.bib` — BibTeX source for publications.
 - `assets/img/` — Images (headshot + publication thumbnails).
-- `assets/grain.svg` — Subtle texture overlay used by the theme.
-
-Note: `news/index.html` is a legacy page from the old theme. The homepage news
-list is now maintained in `assets/data/news.json`, with a static fallback in
-`index.html` for offline/file preview.
+- `assets/img/mark.svg` — Shared header mark and favicon.
+- `news/index.html` — Complete static news archive.
 
 ## Local Preview
 
@@ -66,10 +63,10 @@ Steps:
    {
      "date": "2026-05-29",
      "displayDate": "May 29, 2026",
-     "tag": "Market",
-     "title": "Faculty-market profile updated",
+     "tag": "Talk",
+     "title": "Research seminar",
      "summary": "Short one-sentence update.",
-     "url": "/cv/",
+     "url": "/misc/#talks",
      "links": [
        {
          "label": "Related project",
@@ -81,7 +78,9 @@ Steps:
 2) `links` is optional; use it for extra related project/paper links on the same news item.
 3) Use absolute `https://...` URLs for external links. The renderer automatically adds safe external-link attributes.
 4) Use `YYYY-MM-DD` for verified dates, or `YYYY-MM` when only the month is known; do not invent a day for sorting. The feed sorts these strings in descending order.
-5) If you want the full legacy list updated, also edit `news/index.html` (old theme).
+5) Add the entry to `news/index.html`. The homepage shows the four newest
+   items without `"archiveOnly": true`. Use that flag for archive entries that
+   should stay off the homepage. Mirror the four highlights in `index.html`.
 
 The renderer lives in `assets/js/site-news.js`. If JavaScript is unavailable or
 the page is opened directly from `file://`, the fallback news items in
@@ -182,8 +181,9 @@ Keep canonical and static thematic publication copies consistent.
 
 ### Invited talks
 
-The complete selected list lives at `misc/index.html#talks`; the homepage
-summarizes 2026 university and industry hosts. The user-supplied talk inventory
+The complete selected list lives at `misc/index.html#talks`. The homepage
+includes the January 8, 2027 [DLCT talk](https://mlcollective.org/dlct/)
+and summarizes 2026 university and industry hosts. The user-supplied talk inventory
 provides dates for Tufts (January 13), Caltech (April 7), CMU (June 26),
 Princeton (July 21), MIT/Sur Lab (August 6), Brown (August 12), Apple (August 25
 and September 14), and Honda (August 31). It also records the speaker-confirmed
@@ -197,32 +197,22 @@ calendar event links, and private invitation details out of the public page.
 
 ### 3) Change the Photo
 
-The headshot is in the hero sidebar on the home page:
+The portrait is in the introduction on the home page.
 
 ```html
-<img src="/assets/img/prof_pic.jpg" alt="Prakhar Kaushik portrait">
+<img class="profile-portrait" src="/assets/img/prof_pic.jpg" alt="Portrait of Prakhar Kaushik" width="1378" height="1837" fetchpriority="high">
 ```
 
 To update:
 1) Replace `assets/img/prof_pic.jpg` with a new image (same filename), or
 2) Update the `src` in `index.html` to a new file.
 
-For best results, use a portrait‑friendly crop (roughly 4:5 or 1:1).
+Update the intrinsic width and height when replacing the file. Check the 3:4 desktop and square mobile crops.
 
 ### 4) Add/Change Social Media Links
 
-Social links are repeated in the header of each page inside:
-
-```html
-<div class="utility-links" aria-label="Secondary">...</div>
-```
-
-Pages to update:
-- `index.html`
-- `research/index.html`
-- `publications/index.html`
-- `misc/index.html`
-- `contact/index.html`
+Update the `.profile-links` lists in `index.html` and `contact/index.html`.
+The shared header contains navigation, CV and the theme toggle.
 
 Example:
 ```html
@@ -230,7 +220,7 @@ Example:
    rel="external noopener" target="_blank">LinkedIn</a>
 ```
 
-Keep the theme toggle button in this same block, ideally at the far right:
+Keep the theme toggle in the header’s `.utility-links` block.
 
 ```html
 <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
@@ -261,5 +251,5 @@ html[data-theme="dark"] { ... }
 ## Notes
 
 - The site uses a single shared stylesheet: `assets/css/research.css`.
-- The “news” legacy page (`news/index.html`) still uses the older theme; update
-  or restyle it if you want consistency across the site.
+- Keep the chronological publication year and venue labels in sync with the
+  thematic cards, homepage highlights and BibTeX when a preprint is accepted.

@@ -12,8 +12,9 @@
     var article = document.createElement("article");
     article.className = "news-item";
 
-    var date = document.createElement("span");
+    var date = document.createElement("time");
     date.className = "news-date";
+    date.dateTime = item.date;
     date.textContent = item.displayDate || item.date || "";
 
     var body = document.createElement("p");
@@ -35,9 +36,7 @@
       }
       body.appendChild(link);
     } else {
-      var strong = document.createElement("strong");
-      strong.textContent = item.title || "Update";
-      body.appendChild(strong);
+      body.appendChild(document.createTextNode(item.title || "Update"));
     }
 
     if (item.summary) {
@@ -59,6 +58,7 @@
           anchor.target = "_blank";
           anchor.rel = "external noopener";
         }
+        links.appendChild(document.createTextNode(linkCount ? " · " : " — "));
         links.appendChild(anchor);
         linkCount += 1;
       });
@@ -87,10 +87,12 @@
         return String(b.date || "").localeCompare(String(a.date || ""));
       });
       var fragment = document.createDocumentFragment();
-      items.slice(0, 6).forEach(function (item) {
+      items.filter(function (item) { return !item.archiveOnly; }).slice(0, 4).forEach(function (item) {
         fragment.appendChild(createItem(item));
       });
-      list.replaceChildren(fragment);
+      if (fragment.childElementCount) {
+        list.replaceChildren(fragment);
+      }
     })
     .catch(function () {
       // Keep the static fallback list visible when opened from file:// or offline.

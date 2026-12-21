@@ -17,8 +17,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/research.css?v=academic-20261028">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%A7%A0</text></svg>">
+    <link rel="stylesheet" href="/assets/css/research.css?v=academic-20261220">
+    <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   </head>
   <body class="home-academic">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -30,14 +30,13 @@
             <li><a href="/" aria-current="page">Home</a></li>
             <li><a href="/publications/">Publications</a></li>
             <li><a href="/research/">Research</a></li>
-            <li><a href="/misc/">Misc</a></li>
+            <li><a href="/misc/">Talks</a></li>
+            <li><a href="/news/">News</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
         <div class="utility-links" aria-label="Secondary">
           <a href="/cv/">CV</a>
-          <a href="https://scholar.google.com/citations?user=GXJRSLQAAAAJ" rel="external noopener" target="_blank">Scholar</a>
-          <a href="https://github.com/toshi2k2" rel="external noopener" target="_blank">GitHub</a>
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
             <span class="theme-toggle-label" data-theme-label>Light</span>
           </button>
@@ -47,36 +46,35 @@
 
     <main id="main" class="container academic-page">
       <section class="academic-intro" aria-labelledby="intro-title">
-        <aside class="profile-card" aria-label="Profile summary">
-          <img src="/assets/img/prof_pic.jpg" alt="Prakhar Kaushik" width="220" height="220" loading="eager">
-          <p>Johns Hopkins University</p>
-          <p>Computer Science</p>
+        <img class="profile-portrait" src="/assets/img/prof_pic.jpg" alt="Portrait of Prakhar Kaushik" width="1378" height="1837" fetchpriority="high">
+        <div class="intro-copy">
+          <p class="academic-kicker">Cognitive AI · 3D vision<span class="topic-separator"> · </span><span>Interpretability · Lifelong learning</span></p>
+          <h1 id="intro-title">Prakhar Kaushik</h1>
+          <p class="intro-lead">I study how machines can learn to see the 3D world as we do, through objects, their parts, and the relationships between them.</p>
+          <p>My research connects cognitive AI and NeuroAI with <a href="/research/#part-based-understanding">3D part-based representation learning</a> and computer graphics. I also study continual learning and the <a href="https://toshi2k2.github.io/unisub/">physics of AI</a> to understand what neural networks learn, what they retain, and why they fail.</p>
+          <p>I did my doctoral research in Computer Science at <a href="https://www.jhu.edu/">Johns Hopkins University</a> with my advisor, <a href="https://www.cs.jhu.edu/~ayuille1/">Alan Yuille</a>. I defended my dissertation in December 2026.</p>
           <div class="profile-links">
             <a href="mailto:pkaushi1@jh.edu">Email</a>
             <a href="/cv/">CV</a>
-            <a href="https://scholar.google.com/citations?user=GXJRSLQAAAAJ" rel="external noopener" target="_blank">Scholar</a>
+            <a href="https://scholar.google.com/citations?user=GXJRSLQAAAAJ" rel="external noopener" target="_blank">Google Scholar</a>
+            <a href="https://github.com/toshi2k2" rel="external noopener" target="_blank">GitHub</a>
             <a href="https://x.com/toshi2k2" rel="external noopener" target="_blank">X</a>
           </div>
-        </aside>
-
-        <div class="intro-copy">
-          <p class="academic-kicker">Cognitive AI · 3D vision · Interpretability · Lifelong learning</p>
-          <h1 id="intro-title">Prakhar Kaushik</h1>
-          <p>My research bridges <strong>cognitive AI and NeuroAI</strong> with <strong>3D vision, computer graphics, continual learning, interpretability, and reasoning</strong>. I study structured, compositional understanding of the world and the models we build, aiming to make artificial visual and perceptual intelligence more human-like. I am a PhD candidate in Computer Science at <a href="https://www.jhu.edu/">Johns Hopkins University</a>, advised by <a href="https://www.cs.jhu.edu/~ayuille1/">Alan Yuille</a>.</p>
-          <p>My work advances <a href="/research/#part-based-understanding"><strong>3D part-based representation learning</strong></a>, bringing machine perception closer to how humans understand objects through their parts and relationships. This perspective connects my work on <a href="https://honeycomb-surfels.github.io/">efficient 3D representations</a>, <a href="https://toshi2k2.github.io/adaptbycomp/">unsupervised domain adaptation for 3D pose</a>, <a href="https://name-that-part.github.io/">joint part segmentation and naming</a>, and <a href="https://perceptual-taxonomy.github.io/">scene understanding</a>. My graphics work extends to <a href="https://toshi2k2.github.io/fure/">editable animal fur reconstruction</a>.</p>
-          <p>In <strong>continual learning</strong>, my contributions include formalizing <a href="https://arxiv.org/abs/2102.11343">catastrophic remembering</a> and developing <a href="https://toshi2k2.github.io/share/">Share</a> for almost strict continual learning. My work on <a href="https://eigenlora.webflow.io/">adapter recycling</a> explores how learned structure can be reused for efficient adaptation and inference.</p>
-          <p>In <strong>interpretable AI and the physics of AI</strong>, my work exposes <a href="https://mvp18.github.io/3d-consistency-metrics/">stark failures of feedforward 3D reconstruction models</a>, including hallucinated geometry from unrelated images or random noise. The <a href="https://toshi2k2.github.io/unisub/">Universal Weight Subspace Hypothesis</a> provides evidence of shared low-dimensional weight structure across independently trained networks, with implications for efficient learning, inference, and continual adaptation.</p>
-          <p>Much of this work is first-authored or co-first-authored. Independent thinking, novelty, creativity, and ethical research guide my work.</p>
-          <p class="intro-contact">I welcome researchers interested in connecting cognitive principles and the physics of learning with practical advances in 3D vision, graphics, and continual learning. <a href="mailto:pkaushi1@jh.edu">Get in touch</a>.</p>
         </div>
       </section>
 
-      <nav class="home-anchor-row" aria-label="Homepage sections">
-        <a href="#selected-publications">Selected publications</a>
-        <a href="#updates">Updates</a>
-        <a href="#research-themes">Research themes</a>
-        <a href="#talks-preview">Talks</a>
-      </nav>
+      <section class="academic-section" id="updates">
+        <div class="academic-section-head">
+          <h2>Highlights</h2>
+          <a href="/news/">All news</a>
+        </div>
+        <div class="simple-news-list" data-news-list>
+          <article class="news-item"><time class="news-date" datetime="2027-01-08">Jan 8, 2027</time><p><a href="https://mlcollective.org/dlct/" rel="external noopener" target="_blank">Upcoming talk at ML Collective’s DLCT</a> — The Universal Weight Subspace Hypothesis</p></article>
+          <article class="news-item"><time class="news-date" datetime="2026-12">Dec 2026</time><p>Two papers accepted to ICLR 2027 — <a href="https://honeycomb-surfels.github.io/" rel="external noopener" target="_blank">Honeycomb-Surfels</a> · <a href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene?</a></p></article>
+          <article class="news-item"><time class="news-date" datetime="2026-12">Dec 2026</time><p>I defended my PhD dissertation in Computer Science at Johns Hopkins University.</p></article>
+          <article class="news-item"><time class="news-date" datetime="2026-09">Sep 2026</time><p><a href="https://eccv.ecva.net/Conferences/2026/CallForDoctoralConsortium" rel="external noopener" target="_blank">ECCV 2026 Doctoral Consortium</a> — Selected participant in Malmö, Sweden.</p></article>
+        </div>
+      </section>
 
       <section class="academic-section" id="selected-publications">
         <div class="academic-section-head">
@@ -84,63 +82,63 @@
           <a href="/publications/">All publications</a>
         </div>
         <div class="academic-pub-list">
-          <article class="academic-pub academic-pub--featured">
+          <article class="academic-pub">
             <figure>
               <video src="/assets/video/honeycomb-surfels-preview.mp4" poster="/assets/img/publications/honeycomb-surfels-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Honeycomb-Surfels novel-view rendering of a kitchen scene"></video>
             </figure>
             <div>
-              <p class="pub-year">2026 · Efficient 3D reconstruction</p>
-              <h3><a href="https://honeycomb-surfels.github.io/" rel="external noopener" target="_blank">Honeycomb-Surfels: Compact Hexagonal Primitives for Efficient Scene Rendering and Reconstruction</a></h3>
-              <p>Hexagonal surface elements with spatially varying color represent scenes with fewer primitives and lower memory requirements.</p>
+              <p class="pub-year">ICLR 2027 · Efficient 3D reconstruction</p>
+              <h3><a href="https://honeycomb-surfels.github.io/" rel="external noopener" target="_blank">Honeycomb-Surfels</a></h3>
+              <p>We use hexagonal surface elements with varying color to render and reconstruct 3D scenes with fewer primitives and less memory.</p>
               <p class="pub-links"><a href="https://honeycomb-surfels.github.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2610.37668" rel="external noopener" target="_blank">Paper</a> · <a href="https://github.com/honeycomb-surfels/hexels" rel="external noopener" target="_blank">Code</a></p>
             </div>
           </article>
 
-          <article class="academic-pub academic-pub--featured">
-            <figure>
-              <video src="/assets/video/fure-preview.mp4" poster="/assets/img/publications/fure-preview.webp" controls muted loop playsinline preload="metadata" aria-label="FurE reconstructed fox with individual fur strands moving in the wind"></video>
-            </figure>
-            <div>
-              <p class="pub-year">2026 · 3D animal reconstruction</p>
-              <h3><a href="https://toshi2k2.github.io/fure/" rel="external noopener" target="_blank">FurE: Efficient Instance-Specific 3D Fur Reconstruction without Animal-Fur Datasets</a></h3>
-              <p>Reconstructs editable, animatable animal fur from multiview images using explicit strands and a compact prior learned from human hair.</p>
-              <p class="pub-links"><a href="https://toshi2k2.github.io/fure/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2609.35770" rel="external noopener" target="_blank">Paper</a> · <a href="https://toshi2k2.github.io/fure/#motion" rel="external noopener" target="_blank">Video</a></p>
-            </div>
-          </article>
-
-          <article class="academic-pub academic-pub--featured">
-            <figure>
-              <img src="/assets/img/spotlight/unisub_thumb.jpg" alt="Universal Weight Subspace visualization" loading="lazy">
-            </figure>
-            <div>
-              <p class="pub-year">2025 · Physics of AI / explainable AI</p>
-              <h3><a href="https://toshi2k2.github.io/unisub/" rel="external noopener" target="_blank">The Universal Weight Subspace Hypothesis</a></h3>
-              <p>Evidence that independently trained neural networks converge to shared, low-dimensional weight subspaces.</p>
-              <p class="pub-links"><a href="https://toshi2k2.github.io/unisub/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2512.05117" rel="external noopener" target="_blank">arXiv</a> · <a href="https://github.com/toshi2k2/unisub" rel="external noopener" target="_blank">Code</a></p>
-            </div>
-          </article>
-
-          <article class="academic-pub academic-pub--featured">
-            <figure>
-              <video src="/assets/video/name-that-part-teaser.mp4" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
-            </figure>
-            <div>
-              <p class="pub-year">2026 · 3D vision / part semantics</p>
-              <h3><a href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Name That Part: 3D Part Segmentation and Naming</a></h3>
-              <p>Connects 3D part structure with semantic names, advancing part-based object understanding from a single example.</p>
-              <p class="pub-links"><a href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2512.18003" rel="external noopener" target="_blank">arXiv</a></p>
-            </div>
-          </article>
-
-          <article class="academic-pub academic-pub--featured">
+          <article class="academic-pub">
             <figure>
               <video src="/assets/video/can-these-views-gaussian-noise.mp4" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
             </figure>
             <div>
-              <p class="pub-year">2026 · 3D evaluation / hallucination</p>
+              <p class="pub-year">ICLR 2027 · Multiview consistency</p>
               <h3><a href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene?</a></h3>
-              <p>Shows that learned 3D backbones can hallucinate dense geometry for unrelated scenes, repeated views, and random noise; introduces failure-aware consistency metrics.</p>
-              <p class="pub-links"><a href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2605.18754" rel="external noopener" target="_blank">arXiv</a> · <a href="https://github.com/mvp18/3DConsistency-metrics" rel="external noopener" target="_blank">Code</a></p>
+              <p>Some 3D models reconstruct surfaces even from random noise. We developed metrics to test whether a set of images could show a single scene.</p>
+              <p class="pub-links"><a href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2605.18754" rel="external noopener" target="_blank">Paper</a> · <a href="https://github.com/mvp18/3DConsistency-metrics" rel="external noopener" target="_blank">Code</a></p>
+            </div>
+          </article>
+
+          <article class="academic-pub">
+            <figure>
+              <video src="/assets/video/fure-preview.mp4" poster="/assets/img/publications/fure-preview.webp" controls muted loop playsinline preload="metadata" aria-label="FurE reconstructed fox with individual fur strands moving in the wind"></video>
+            </figure>
+            <div>
+              <p class="pub-year">2026 · Computer graphics</p>
+              <h3><a href="https://toshi2k2.github.io/fure/" rel="external noopener" target="_blank">FurE</a></h3>
+              <p>We reconstruct editable strands of animal fur from photographs using a model of human hair, without training on animal fur.</p>
+              <p class="pub-links"><a href="https://toshi2k2.github.io/fure/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2609.35770" rel="external noopener" target="_blank">Paper</a> · <a href="https://toshi2k2.github.io/fure/#motion" rel="external noopener" target="_blank">Video</a></p>
+            </div>
+          </article>
+
+          <article class="academic-pub">
+            <figure>
+              <video src="/assets/video/name-that-part-teaser.mp4" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
+            </figure>
+            <div>
+              <p class="pub-year">CVPR Findings 2026 · 3D vision</p>
+              <h3><a href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Name That Part</a></h3>
+              <p>Given one example, our model segments a 3D object into parts and assigns each part a name.</p>
+              <p class="pub-links"><a href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2512.18003" rel="external noopener" target="_blank">Paper</a></p>
+            </div>
+          </article>
+
+          <article class="academic-pub">
+            <figure>
+              <img src="/assets/img/spotlight/unisub_thumb.jpg" alt="Universal Weight Subspace visualization" loading="lazy">
+            </figure>
+            <div>
+              <p class="pub-year">2025 · Physics of AI</p>
+              <h3><a href="https://toshi2k2.github.io/unisub/" rel="external noopener" target="_blank">The Universal Weight Subspace Hypothesis</a></h3>
+              <p>We find that independently trained neural networks share low-dimensional structure in their weights across datasets and training settings.</p>
+              <p class="pub-links"><a href="https://toshi2k2.github.io/unisub/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2512.05117" rel="external noopener" target="_blank">Paper</a> · <a href="https://github.com/toshi2k2/unisub" rel="external noopener" target="_blank">Code</a></p>
             </div>
           </article>
 
@@ -149,37 +147,35 @@
               <img src="/assets/img/spotlight/eigenlorax_thumb.jpg" alt="EigenLoRAx visual comparison" loading="lazy">
             </figure>
             <div>
-              <p class="pub-year">2025 · efficient AI</p>
+              <p class="pub-year">CVPR Workshops 2025 · Oral</p>
               <h3><a href="https://eigenlora.webflow.io/" rel="external noopener" target="_blank">EigenLoRAx</a></h3>
-              <p>Adapter recycling for resource-efficient adaptation and inference across LLMs, VLMs, diffusion, and 3D models.</p>
-              <p class="pub-links"><a href="https://eigenlora.webflow.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://www.arxiv.org/abs/2502.04700" rel="external noopener" target="_blank">arXiv</a></p>
+              <p>We recycle existing adapters to learn new tasks with fewer parameters across language, vision, and 3D models.</p>
+              <p class="pub-links"><a href="https://eigenlora.webflow.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2502.04700" rel="external noopener" target="_blank">Paper</a></p>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="academic-section" id="updates">
-        <div class="academic-section-head">
-          <h2>Updates</h2>
-          <a href="/news/">All news</a>
-        </div>
-        <div class="simple-news-list" data-news-list>
-          <article class="news-item"><span class="news-date">Oct 27, 2026</span><p><a href="https://honeycomb-surfels.github.io/" rel="external noopener" target="_blank">Honeycomb-Surfels</a> released: compact hexagonal primitives for efficient rendering and reconstruction.</p></article>
-          <article class="news-item"><span class="news-date">Sep 28, 2026</span><p><a href="https://toshi2k2.github.io/fure/" rel="external noopener" target="_blank">FurE</a> released: editable 3D animal fur reconstruction without animal-fur datasets.</p></article>
-          <article class="news-item"><span class="news-date">Sep 14, 2026</span><p><a href="/misc/#talks">Research talk at Apple</a> with the multimodal AI team.</p></article>
-          <article class="news-item"><span class="news-date">Aug 31, 2026</span><p><a href="/misc/#talks">Research presentation at Honda Research Institute USA</a>.</p></article>
-          <article class="news-item"><span class="news-date">Aug 25, 2026</span><p><a href="/misc/#talks">Research talk at Apple</a> on Universal Weight Subspace, EigenLoRAx, and Name That Part.</p></article>
-          <article class="news-item"><span class="news-date">Aug 12, 2026</span><p><a href="/misc/#talks">Research talk at Brown's Serre Lab</a>: Toward Human-Like Visual Intelligence: From 3D Parts to Universal Weight Subspaces.</p></article>
-        </div>
-      </section>
-
       <section class="academic-section" id="research-themes">
-        <h2>Research themes</h2>
-        <div class="theme-list">
-          <article><h3>Cognitive AI &amp; 3D parts</h3><p>Human-like 3D understanding through objects, named parts, spatial relationships, and compositional reasoning.</p></article>
-          <article><h3>Continual learning &amp; efficiency</h3><p>Remembering and forgetting, reusable representations, and efficient adaptation as tasks and environments change.</p></article>
-          <article><h3>Explainable AI &amp; physics of AI</h3><p>Interpretable representations, shared weight geometry, and principles of learning that explain model behavior and support robustness.</p></article>
+        <div class="academic-section-head">
+          <h2>Research themes</h2>
+          <a href="/research/">Explore research</a>
         </div>
+        <div class="theme-list">
+          <article>
+            <h3>3D vision &amp; graphics</h3>
+            <p>How do parts give an object its identity? I connect <a href="https://name-that-part.github.io/">part segmentation and naming</a> with work on <a href="https://toshi2k2.github.io/adaptbycomp/">unsupervised adaptation for 3D pose</a> and <a href="https://perceptual-taxonomy.github.io/">scene understanding</a>. My graphics work ranges from <a href="https://honeycomb-surfels.github.io/">compact scene representations</a> to <a href="https://toshi2k2.github.io/fure/">editable animal fur</a>.</p>
+          </article>
+          <article>
+            <h3>Continual learning</h3>
+            <p>What should a model remember as it learns new tasks? I helped formalize <a href="https://arxiv.org/abs/2102.11343">catastrophic remembering</a> and developed <a href="https://toshi2k2.github.io/share/">Share</a> for almost strict continual learning. <a href="https://eigenlora.webflow.io/">EigenLoRAx</a> reuses learned adapters to make adaptation more efficient.</p>
+          </article>
+          <article>
+            <h3>Interpretability &amp; physics of AI</h3>
+            <p>Why do independently trained networks learn <a href="https://toshi2k2.github.io/unisub/">similar weight structures</a>? I study how this shared geometry can support efficient learning and inference. I also investigate <a href="https://mvp18.github.io/3d-consistency-metrics/">when 3D models invent geometry</a> that the images cannot support.</p>
+          </article>
+        </div>
+        <p class="research-note">Much of this work is first-authored or co-first-authored. I value independent thinking, originality, creativity, and ethical research.</p>
       </section>
 
       <section class="academic-section" id="talks-preview">
@@ -188,16 +184,18 @@
           <a href="/misc/#talks">All talks</a>
         </div>
         <ul class="simple-list">
+          <li><strong>Jan 8, 2027</strong> — <a href="https://mlcollective.org/dlct/">ML Collective, Deep Learning: Classics and Trends</a> · The Universal Weight Subspace Hypothesis</li>
           <li><strong>2026 · Universities</strong> — MIT (two talks), Brown, Princeton, Carnegie Mellon, Caltech Anima Lab, and Levin Lab at Tufts.</li>
           <li><strong>2026 · Industry research</strong> — Apple (two talks), Honda Research, Amazon Prime Video, Samsung Research, and Amazon AGI.</li>
         </ul>
+        <p class="research-note">I’m especially glad to hear from people bringing ideas from cognitive science and the physics of learning to practical problems in 3D vision, graphics, and continual learning. <a href="mailto:pkaushi1@jh.edu">Get in touch</a>.</p>
       </section>
     </main>
 
     <footer class="footer">
-      <div class="container">© 2026 Prakhar Kaushik. Built for GitHub Pages.</div>
+      <div class="container"><span>© 2026 Prakhar Kaushik</span><a href="#top">Back to top ↑</a></div>
     </footer>
-    <script src="/assets/js/site-news.js" defer></script>
+    <script src="/assets/js/site-news.js?v=20261220" defer></script>
     <script src="/assets/js/theme-toggle.js" defer></script>
   </body>
 </html>

@@ -1,6 +1,34 @@
 [
   {
+    "date": "2027-01-08",
+    "displayDate": "Jan 8, 2027",
+    "title": "Upcoming talk at ML Collective’s DLCT",
+    "summary": "The Universal Weight Subspace Hypothesis",
+    "url": "https://mlcollective.org/dlct/"
+  },
+  {
+    "date": "2026-12",
+    "displayDate": "Dec 2026",
+    "title": "Two papers accepted to ICLR 2027",
+    "links": [
+      {
+        "label": "Honeycomb-Surfels",
+        "url": "https://honeycomb-surfels.github.io/"
+      },
+      {
+        "label": "Can These Views Be One Scene?",
+        "url": "https://mvp18.github.io/3d-consistency-metrics/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12",
+    "displayDate": "Dec 2026",
+    "title": "I defended my PhD dissertation in Computer Science at Johns Hopkins University."
+  },
+  {
     "date": "2026-10-27",
+    "archiveOnly": true,
     "displayDate": "Oct 27, 2026",
     "tag": "Paper",
     "title": "Honeycomb-Surfels released",
@@ -9,6 +37,7 @@
   },
   {
     "date": "2026-09-28",
+    "archiveOnly": true,
     "displayDate": "Sep 28, 2026",
     "tag": "Paper",
     "title": "FurE released",
@@ -17,11 +46,19 @@
   },
   {
     "date": "2026-09-14",
+    "archiveOnly": true,
     "displayDate": "Sep 14, 2026",
     "tag": "Talk",
     "title": "Research talk at Apple",
     "summary": "Tech Talk with the multimodal AI team.",
     "url": "/misc/#talks"
+  },
+  {
+    "date": "2026-09",
+    "displayDate": "Sep 2026",
+    "title": "ECCV 2026 Doctoral Consortium",
+    "summary": "Selected participant in Malmö, Sweden.",
+    "url": "https://eccv.ecva.net/Conferences/2026/CallForDoctoralConsortium"
   },
   {
     "date": "2026-08-31",

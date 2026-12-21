@@ -16,8 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/research.css?v=academic-20261028">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%A7%A0</text></svg>">
+    <link rel="stylesheet" href="/assets/css/research.css?v=academic-20261220">
+    <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,14 +29,13 @@
             <li><a href="/">Home</a></li>
             <li><a href="/publications/">Publications</a></li>
             <li><a href="/research/" aria-current="page">Research</a></li>
-            <li><a href="/misc/">Misc</a></li>
+            <li><a href="/misc/">Talks</a></li>
+            <li><a href="/news/">News</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
         <div class="utility-links" aria-label="Secondary">
           <a href="/cv/">CV</a>
-          <a href="https://scholar.google.com/citations?user=GXJRSLQAAAAJ" rel="external noopener" target="_blank">Scholar</a>
-          <a href="https://github.com/toshi2k2" rel="external noopener" target="_blank">GitHub</a>
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
             <span class="theme-toggle-label" data-theme-label>Light</span>
           </button>
@@ -48,9 +47,8 @@
     <main id="main" class="container">
       <header class="page-header">
         <h1>3D vision &amp; cognitive AI</h1>
-        <p>My research bridges <strong>cognitive AI and NeuroAI</strong> with <strong>3D computer vision, computer graphics, continual learning, interpretability, and reasoning</strong>. I investigate structured, compositional understanding of both the world and learned models, with the goal of making artificial visual and perceptual intelligence more human-like.</p>
-        <p>A central focus is advancing <a href="#part-based-understanding"><strong>3D part-based representation learning</strong></a>: connecting geometry, semantic meaning, and relationships between parts and objects. This perspective informs my work on efficient 3D representations, unsupervised domain adaptation, joint part segmentation and understanding, scene understanding, and animal fur reconstruction. Alongside it, my work on catastrophic remembering, strict continual learning, and the physics of AI investigates how models learn, retain knowledge, and fail, with <strong>efficiency, robustness, and interpretability</strong> as central goals.</p>
-        <p>Analysis by synthesis is one aspect of this program: constructing and testing generative explanations of visual observations. Other directions study perceptual organization, remembering and forgetting, and shared structure across learned models.</p>
+        <p>We can recognize a chair from a few visible parts, even when most of it is hidden. What would it take for a machine to reason that way? I draw on cognitive science and NeuroAI to build <a href="#part-based-understanding">3D representations</a> that connect the geometry of parts with their names and relationships.</p>
+        <p>I use analysis by synthesis to test whether a proposed 3D scene can explain the images we observe. I also study the structure of learned models, asking how it can make visual reasoning and continual learning more efficient, robust, and interpretable.</p>
         <nav class="research-jump-links" aria-label="Jump to research sections">
           <a href="#research-stack">Research directions</a>
           <a href="#ideas">Selected Contributions</a>
@@ -58,11 +56,6 @@
           <a href="/publications/">Publications</a>
         </nav>
       </header>
-      <svg class="motif motif-branch" viewBox="0 0 1200 120" aria-hidden="true">
-        <path d="M40,80 C240,40 360,110 520,70 C660,35 780,90 940,55 C1040,35 1120,45 1160,40" fill="none" stroke="currentColor" stroke-width="3" opacity="0.22" />
-        <path d="M240,55 C250,35 270,25 300,20" fill="none" stroke="currentColor" stroke-width="3" opacity="0.18" />
-        <path d="M700,65 C710,45 730,35 760,30" fill="none" stroke="currentColor" stroke-width="3" opacity="0.18" />
-      </svg>
 
       <section class="section" id="research-stack">
         <h2>Research directions</h2>
@@ -122,14 +115,14 @@
             <h3>Completed recent works</h3>
             <ul class="roadmap-checklist">
               <li class="is-complete"><span class="sr-only">Completed: </span>Strict continual learning methods for large language models.</li>
-              <li class="is-complete"><span class="sr-only">Completed: </span>Reliable evaluation metrics for 3D reasoning systems.</li>
+              <li class="is-complete"><a href="https://honeycomb-surfels.github.io/">Honeycomb-Surfels</a> (ICLR 2027) uses compact hexagonal primitives for 3D rendering and reconstruction.</li>
+              <li class="is-complete"><a href="https://mvp18.github.io/3d-consistency-metrics/">Can These Views Be One Scene?</a> (ICLR 2027) tests whether 3D models hallucinate geometry from inconsistent views.</li>
               <li class="is-complete"><span class="sr-only">Completed: </span>3D animal fur reconstruction and shape modelling.</li>
             </ul>
           </article>
           <article class="roadmap-card">
             <h3>Next directions</h3>
             <ul class="roadmap-checklist">
-              <li>Efficient 3D primitive representations.</li>
               <li>Probabilistic and semi-supervised semantic 3D part segmentation.</li>
               <li>Part-based vision-language-action models.</li>
               <li>LLM/VLM model merging and transfer.</li>
@@ -148,7 +141,7 @@
     </main>
 
     <footer class="footer">
-      <div class="container">© 2026 Prakhar Kaushik. Built for GitHub Pages.</div>
+      <div class="container"><span>© 2026 Prakhar Kaushik</span><a href="#top">Back to top ↑</a></div>
     </footer>
       <script src="/assets/js/theme-toggle.js" defer></script>
   </body>
