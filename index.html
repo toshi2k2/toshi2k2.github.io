@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Prakhar Kaushik | 3D Vision &amp; Cognitive AI</title>
     <meta name="description" content="Prakhar Kaushik connects cognitive AI and NeuroAI with 3D vision, graphics, continual learning, and interpretability for human-like understanding and reasoning.">
@@ -14,45 +15,47 @@
     <meta property="og:image" content="https://toshi2k2.github.io/assets/img/spotlight/name_part_thumb.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://toshi2k2.github.io/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/research.css?v=academic-20261220b">
+    <link rel="preload" href="/assets/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/research.css?v=20261230">
     <link rel="icon" href="/assets/img/coaster.png" type="image/png" sizes="192x192">
+    <script src="/assets/js/theme-toggle.js?v=20261230"></script>
+    <script src="/assets/js/reader.js?v=20261230" defer></script>
   </head>
-  <body class="home-academic">
+  <body id="top" class="home-academic">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="top">
-      <div class="container nav-wrap">
-        <a class="site-title" href="/">Prakhar Kaushik</a>
-        <nav class="site-nav" aria-label="Primary">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="site-title" href="/" aria-label="Prakhar Kaushik, home">Prakhar Kaushik</a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <ul>
             <li><a href="/" aria-current="page">Home</a></li>
-            <li><a href="/publications/">Publications</a></li>
             <li><a href="/research/">Research</a></li>
+            <li><a href="/publications/">Publications</a></li>
             <li><a href="/misc/">Talks</a></li>
             <li><a href="/news/">News</a></li>
+            <li><a href="/cv/">CV</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
-        <div class="utility-links" aria-label="Secondary">
-          <a href="/cv/">CV</a>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
-            <span class="theme-toggle-label" data-theme-label>Light</span>
+        <div class="utility-links">
+          <button type="button" data-search-open aria-label="Search site" aria-keyshortcuts="/" hidden>Search</button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+            <span data-theme-label>Light</span>
           </button>
+          <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
         </div>
       </div>
     </header>
 
     <main id="main" class="container academic-page">
       <section class="academic-intro" aria-labelledby="intro-title">
-        <img class="profile-portrait" src="/assets/img/prof_pic.jpg" alt="Portrait of Prakhar Kaushik" width="1378" height="1837" fetchpriority="high">
         <div class="intro-copy">
-          <p class="academic-kicker">Cognitive AI · 3D vision<span class="topic-separator"> · </span><span>Interpretability · Lifelong learning</span></p>
+          <img class="profile-portrait" src="/assets/img/prof_pic.jpg" alt="Portrait of Prakhar Kaushik" width="1378" height="1837" fetchpriority="high">
           <h1 id="intro-title">Prakhar Kaushik</h1>
-          <p class="intro-lead">I study how both people and machines understand and reason about the physical world, how they acquire those abilities, and how they can adapt to new evidence.</p>
+          <p class="academic-kicker"><a href="/research/">Cognitive AI</a> · <a href="/research/#part-based-understanding">3D vision</a><span class="topic-separator"> · </span><span><a href="/research/#interpretability">Interpretability</a><span class="topic-separator"> · </span><a href="/research/#continual-learning">Lifelong learning</a></span></p>
+          <p class="intro-lead"><span class="initial">I</span> study how both people and machines understand and reason about the physical world, how they acquire those abilities, and how they continue learning in a lifelong manner.</p>
           <p>My primary focus is on imitating valuable aspects of human intelligence in machines, and understanding the mechanisms that give rise to these capabilities in humans.</p>
-          <p>I did my doctoral research in Computer Science at <a href="https://www.jhu.edu/">Johns Hopkins University</a> with my advisor, <a href="https://www.cs.jhu.edu/~ayuille1/">Alan Yuille</a>. I defended my dissertation in December 2026.</p>
+          <p>I did my doctoral research in Computer Science at <a href="https://www.jhu.edu/">Johns Hopkins University</a> with my advisor, <a href="https://www.cs.jhu.edu/~ayuille1/">Alan Yuille</a>. My dissertation was titled '<cite>Structured Learning for Robust and Efficient Perception</cite>'.</p>
           <div class="profile-links">
             <a href="mailto:pkaushi1@jh.edu">Email</a>
             <a href="/cv/">CV</a>
@@ -61,6 +64,19 @@
             <a href="https://x.com/toshi2k2" rel="external noopener" target="_blank">X</a>
           </div>
         </div>
+      </section>
+
+      <section class="academic-section" id="start-here">
+        <div class="academic-section-head">
+          <h2>Start here</h2>
+          <a href="/publications/">All papers</a>
+        </div>
+        <ol class="reading-list" role="list">
+          <li><a href="/publications/#name-that-part">Name That Part</a><span>3D vision</span></li>
+          <li><a href="/publications/#unisub">The Universal Weight Subspace Hypothesis</a><span>Physics of AI</span></li>
+          <li><a href="/publications/#can-these-views">Can These Views Be One Scene?</a><span>Interpretability</span></li>
+          <li><a href="/publications/#catastrophic-remembering">Catastrophic Forgetting and Remembering</a><span>Lifelong learning</span></li>
+        </ol>
       </section>
 
       <section class="academic-section" id="updates">
@@ -78,7 +94,7 @@
 
       <section class="academic-section" id="selected-publications">
         <div class="academic-section-head">
-          <h2>Selected publications</h2>
+          <h2 id="featured-work">Selected publications</h2>
           <a href="/publications/">All publications</a>
         </div>
         <div class="academic-pub-list">
@@ -96,7 +112,7 @@
 
           <article class="academic-pub">
             <figure>
-              <video src="/assets/video/can-these-views-gaussian-noise.mp4" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
+              <video src="/assets/video/can-these-views-gaussian-noise.mp4" poster="/assets/img/publications/can-these-views-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
             </figure>
             <div>
               <p class="pub-year">ICLR 2027 · Multiview consistency</p>
@@ -120,7 +136,7 @@
 
           <article class="academic-pub">
             <figure>
-              <video src="/assets/video/name-that-part-teaser.mp4" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
+              <video src="/assets/video/name-that-part-teaser.mp4" poster="/assets/img/publications/name-that-part-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
             </figure>
             <div>
               <p class="pub-year">CVPR Findings 2026 · 3D vision</p>
@@ -192,10 +208,26 @@
       </section>
     </main>
 
+    <aside class="margin">
+      <nav aria-label="On this page" class="contents">
+        <h2>On this page</h2>
+        <a href="#intro-title">Introduction</a>
+        <a href="#start-here">Start here</a>
+        <a href="#updates">Highlights</a>
+        <a href="#selected-publications">Selected papers</a>
+        <a href="#research-themes">Research themes</a>
+        <a href="#talks-preview">Talks &amp; visits</a>
+      </nav>
+    </aside>
+
     <footer class="footer">
-      <div class="container"><span>© 2026 Prakhar Kaushik</span><a href="#top">Back to top ↑</a></div>
+      <div class="container">
+        <span>© 2026 Prakhar Kaushik</span>
+        <a href="/projects/">Projects</a>
+        <a href="/repositories/">Code</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
     <script src="/assets/js/site-news.js?v=20261220" defer></script>
-    <script src="/assets/js/theme-toggle.js" defer></script>
   </body>
 </html>

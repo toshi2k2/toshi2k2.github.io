@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Projects | Prakhar Kaushik</title>
     <meta name="description" content="Selected research projects and where to find the current work.">
@@ -13,33 +14,34 @@
     <meta property="og:url" content="https://toshi2k2.github.io/projects/">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://toshi2k2.github.io/projects/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/research.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%A7%A0</text></svg>">
+    <link rel="preload" href="/assets/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/research.css?v=20261230">
+    <link rel="icon" href="/assets/img/coaster.png" type="image/png" sizes="192x192">
+    <script src="/assets/js/theme-toggle.js?v=20261230"></script>
+    <script src="/assets/js/reader.js?v=20261230" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="top">
-      <div class="container nav-wrap">
-        <a class="site-title" href="/">Prakhar Kaushik</a>
-        <nav class="site-nav" aria-label="Primary">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="site-title" href="/" aria-label="Prakhar Kaushik, home">Prakhar Kaushik</a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/publications/">Publications</a></li>
             <li><a href="/research/">Research</a></li>
-            <li><a href="/misc/">Misc</a></li>
+            <li><a href="/publications/">Publications</a></li>
+            <li><a href="/misc/">Talks</a></li>
+            <li><a href="/news/">News</a></li>
+            <li><a href="/cv/">CV</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
-        <div class="utility-links" aria-label="Secondary">
-          <a href="/assets/pdf/PK_CVApr24.pdf">CV</a>
-          <a href="https://scholar.google.com/citations?user=GXJRSLQAAAAJ" rel="external noopener" target="_blank">Scholar</a>
-          <a href="https://github.com/toshi2k2" rel="external noopener" target="_blank">GitHub</a>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
-            <span class="theme-toggle-label" data-theme-label>Light</span>
+        <div class="utility-links">
+          <button type="button" data-search-open aria-label="Search site" aria-keyshortcuts="/" hidden>Search</button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+            <span data-theme-label>Light</span>
           </button>
+          <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
         </div>
       </div>
     </header>
@@ -47,35 +49,105 @@
     <main id="main" class="container">
       <header class="page-header">
         <h1>Projects</h1>
-        <p>Project pages are now consolidated into Featured Work and Publications.</p>
+        <p>Selected demos and results from my <a href="/research/">research</a>. See the <a href="/publications/">publication archive</a> for abstracts and citations, or browse the <a href="/repositories/">code</a>.</p>
       </header>
 
-      <section class="section">
-        <h2>Where to look</h2>
-        <div class="card-grid">
-          <article class="card">
-            <h3>Featured Work</h3>
-            <p class="card-summary">Flagship projects, motivation, and outcomes.</p>
-            <div class="card-links">
-              <a href="/#featured-work">View featured work</a>
-              <a href="/research/">Research stack</a>
+      <section class="section" aria-label="Selected projects">
+        <div class="academic-pub-list">
+          <article class="academic-pub" id="honeycomb">
+            <figure>
+              <video src="/assets/video/honeycomb-surfels-preview.mp4" poster="/assets/img/publications/honeycomb-surfels-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Honeycomb-Surfels novel-view rendering of a kitchen scene"></video>
+            </figure>
+            <div>
+              <p class="pub-year">ICLR 2027 · Efficient 3D reconstruction</p>
+              <h3><a href="https://honeycomb-surfels.github.io/" rel="external noopener" target="_blank">Honeycomb-Surfels</a></h3>
+              <p>We use hexagonal surface elements with varying color to render and reconstruct 3D scenes with fewer primitives and less memory.</p>
+              <p class="pub-links"><a href="https://honeycomb-surfels.github.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2610.37668" rel="external noopener" target="_blank">Paper</a> · <a href="https://github.com/honeycomb-surfels/hexels" rel="external noopener" target="_blank">Code</a></p>
             </div>
           </article>
-          <article class="card">
-            <h3>Publications</h3>
-            <p class="card-summary">Full paper list with links, code, and BibTeX.</p>
-            <div class="card-links">
-              <a href="/publications/">Browse publications</a>
-              <a href="https://github.com/toshi2k2" rel="external noopener" target="_blank">GitHub</a>
+
+          <article class="academic-pub" id="views">
+            <figure>
+              <video src="/assets/video/can-these-views-gaussian-noise.mp4" poster="/assets/img/publications/can-these-views-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
+            </figure>
+            <div>
+              <p class="pub-year">ICLR 2027 · Multiview consistency</p>
+              <h3><a href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene?</a></h3>
+              <p>Some 3D models reconstruct surfaces even from random noise. We developed metrics to test whether a set of images could show a single scene.</p>
+              <p class="pub-links"><a href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2605.18754" rel="external noopener" target="_blank">Paper</a> · <a href="https://github.com/mvp18/3DConsistency-metrics" rel="external noopener" target="_blank">Code</a></p>
+            </div>
+          </article>
+
+          <article class="academic-pub" id="fure">
+            <figure>
+              <video src="/assets/video/fure-preview.mp4" poster="/assets/img/publications/fure-preview.webp" controls muted loop playsinline preload="metadata" aria-label="FurE reconstructed fox with individual fur strands moving in the wind"></video>
+            </figure>
+            <div>
+              <p class="pub-year">2026 · Computer graphics</p>
+              <h3><a href="https://toshi2k2.github.io/fure/" rel="external noopener" target="_blank">FurE</a></h3>
+              <p>We reconstruct editable strands of animal fur from photographs using a model of human hair, without training on animal fur.</p>
+              <p class="pub-links"><a href="https://toshi2k2.github.io/fure/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2609.35770" rel="external noopener" target="_blank">Paper</a> · <a href="https://toshi2k2.github.io/fure/#motion" rel="external noopener" target="_blank">Video</a></p>
+            </div>
+          </article>
+
+          <article class="academic-pub" id="name-that-part">
+            <figure>
+              <video src="/assets/video/name-that-part-teaser.mp4" poster="/assets/img/publications/name-that-part-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
+            </figure>
+            <div>
+              <p class="pub-year">CVPR Findings 2026 · 3D vision</p>
+              <h3><a href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Name That Part</a></h3>
+              <p>Given one example, our model segments a 3D object into parts and assigns each part a name.</p>
+              <p class="pub-links"><a href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2512.18003" rel="external noopener" target="_blank">Paper</a></p>
+            </div>
+          </article>
+
+          <article class="academic-pub" id="unisub">
+            <figure>
+              <img src="/assets/img/spotlight/unisub_thumb.jpg" alt="Universal Weight Subspace visualization" loading="lazy">
+            </figure>
+            <div>
+              <p class="pub-year">2025 · Physics of AI</p>
+              <h3><a href="https://toshi2k2.github.io/unisub/" rel="external noopener" target="_blank">The Universal Weight Subspace Hypothesis</a></h3>
+              <p>We find that independently trained neural networks share low-dimensional structure in their weights across datasets and training settings.</p>
+              <p class="pub-links"><a href="https://toshi2k2.github.io/unisub/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2512.05117" rel="external noopener" target="_blank">Paper</a> · <a href="https://github.com/toshi2k2/unisub" rel="external noopener" target="_blank">Code</a></p>
+            </div>
+          </article>
+
+          <article class="academic-pub" id="eigenlorax">
+            <figure>
+              <img src="/assets/img/spotlight/eigenlorax_thumb.jpg" alt="EigenLoRAx visual comparison" loading="lazy">
+            </figure>
+            <div>
+              <p class="pub-year">CVPR Workshops 2025 · Oral</p>
+              <h3><a href="https://eigenlora.webflow.io/" rel="external noopener" target="_blank">EigenLoRAx</a></h3>
+              <p>We recycle existing adapters to learn new tasks with fewer parameters across language, vision, and 3D models.</p>
+              <p class="pub-links"><a href="https://eigenlora.webflow.io/" rel="external noopener" target="_blank">Project</a> · <a href="https://arxiv.org/abs/2502.04700" rel="external noopener" target="_blank">Paper</a></p>
             </div>
           </article>
         </div>
       </section>
     </main>
 
+    <aside class="margin">
+      <nav aria-label="On this page" class="contents">
+        <h2>On this page</h2>
+        <a href="#honeycomb">Honeycomb-Surfels</a>
+        <a href="#views">One scene?</a>
+        <a href="#fure">FurE</a>
+        <a href="#name-that-part">Name That Part</a>
+        <a href="#unisub">Universal weights</a>
+        <a href="#eigenlorax">EigenLoRAx</a>
+      </nav>
+    </aside>
+
     <footer class="footer">
-      <div class="container">© 2025 Prakhar Kaushik. Built for GitHub Pages.</div>
+      <div class="container">
+        <span>© 2026 Prakhar Kaushik</span>
+        <a href="/projects/">Projects</a>
+        <a href="/repositories/">Code</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
-    <script src="/assets/js/theme-toggle.js" defer></script>
   </body>
 </html>

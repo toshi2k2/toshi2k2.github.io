@@ -1,61 +1,29 @@
+// Run in the head so an explicit preference is applied before first paint.
 (function () {
-  var storageKey = "theme";
-  var root = document.documentElement;
-  var toggle = document.querySelector("[data-theme-toggle]");
-  if (!toggle) {
-    return;
+  const root = document.documentElement;
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let saved;
+  try { saved = localStorage.getItem("theme"); } catch { /* Storage may be disabled. */ }
+
+  function apply() {
+    const dark = saved === "dark" || (saved !== "light" && system.matches);
+    root.dataset.theme = dark ? "dark" : "light";
+    const button = document.querySelector("[data-theme-toggle]");
+    if (!button) return;
+    button.hidden = false;
+    button.setAttribute("aria-pressed", String(dark));
+    button.title = dark ? "Use light mode" : "Use dark mode";
+    button.querySelector("[data-theme-label]").textContent = button.title;
   }
 
-  var label = toggle.querySelector("[data-theme-label]");
-  var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-  function updateLabel(theme) {
-    if (!label) {
-      return;
-    }
-    label.textContent = theme === "dark" ? "Dark" : "Light";
-  }
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
-    updateLabel(theme);
-  }
-
-  function getInitialTheme() {
-    var stored = localStorage.getItem(storageKey);
-    if (stored === "light" || stored === "dark") {
-      return stored;
-    }
-    return mediaQuery.matches ? "dark" : "light";
-  }
-
-  function setTheme(theme, persist) {
-    applyTheme(theme);
-    if (persist) {
-      localStorage.setItem(storageKey, theme);
-    }
-  }
-
-  setTheme(getInitialTheme(), false);
-
-  toggle.addEventListener("click", function () {
-    var current = root.getAttribute("data-theme") || getInitialTheme();
-    var next = current === "dark" ? "light" : "dark";
-    setTheme(next, true);
+  apply();
+  system.addEventListener("change", apply);
+  document.addEventListener("DOMContentLoaded", () => {
+    apply();
+    document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+      saved = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", saved); } catch { /* Keep the session theme. */ }
+      apply();
+    });
   });
-
-  if (mediaQuery.addEventListener) {
-    mediaQuery.addEventListener("change", function (event) {
-      if (!localStorage.getItem(storageKey)) {
-        setTheme(event.matches ? "dark" : "light", false);
-      }
-    });
-  } else if (mediaQuery.addListener) {
-    mediaQuery.addListener(function (event) {
-      if (!localStorage.getItem(storageKey)) {
-        setTheme(event.matches ? "dark" : "light", false);
-      }
-    });
-  }
 })();

@@ -86,6 +86,7 @@
       Object.keys(scores).forEach(function (topic) {
         if (destinations[topic] && !existingTitles[topic][title]) {
           var clone = card.cloneNode(true);
+          clone.removeAttribute("id");
           decorateThemeCard(clone, topic);
           destinations[topic].appendChild(clone);
           existingTitles[topic][title] = true;
@@ -236,6 +237,8 @@
     card.dataset.pubSearch = [
       title,
       textOf(card, ".pub-summary"),
+      textOf(card, ".pub-authors"),
+      card.closest(".publication-section").querySelector("h2").textContent,
       textOf(card, ".pub-meta"),
       detailsBody ? detailsBody.textContent : "",
       topics.join(" ")
@@ -288,6 +291,14 @@
 
     updateSections(thematic);
     updateSections(chronological);
+    var years = document.querySelector(".margin");
+    if (years) {
+      years.hidden = currentContainer() !== chronological || !chronological.querySelector(".publication-section:not(.is-empty)");
+      years.querySelectorAll("a").forEach(function (link) {
+        var section = document.getElementById(link.hash.slice(1));
+        link.hidden = !section || section.classList.contains("is-empty");
+      });
+    }
     var visibleCount = visiblePaperCount(currentContainer());
 
     if (countNode) {
@@ -302,6 +313,7 @@
   Array.prototype.slice.call(document.querySelectorAll(".pub-item")).forEach(enhanceCard);
 
   if (searchInput) {
+    searchInput.form.hidden = false;
     searchInput.addEventListener("input", applyFilters);
   }
 
@@ -331,10 +343,32 @@
       var section = document.querySelector(link.getAttribute("href"));
       if (section && section.hasAttribute("data-pub-theme")) {
         setFilterState(section.getAttribute("data-pub-theme"));
+        applyFilters();
       }
-      window.setTimeout(applyFilters, 0);
     });
   });
 
+  // A link from site search must work even if a filter or another view hid the paper.
+  function showDestination(hash) {
+    if (!hash) return;
+    var target = document.getElementById(hash.slice(1));
+    if (!target || (!chronological.contains(target) && !thematic.contains(target))) return;
+    var view = thematic.contains(target) ? "thematic" : "chronological";
+    var button = document.querySelector('[data-view="' + view + '"]');
+    if (button.getAttribute("aria-pressed") !== "true") button.click();
+    if (!target.getClientRects().length) {
+      searchInput.value = "";
+      setFilterState("all");
+      applyFilters();
+    }
+    target.scrollIntoView({ block: "start" });
+  }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest(".search-results a");
+    if (link && link.pathname === location.pathname) showDestination(link.hash);
+  });
+  window.addEventListener("hashchange", function () { showDestination(location.hash); });
+  document.addEventListener("DOMContentLoaded", function () { showDestination(location.hash); });
   applyFilters();
 })();

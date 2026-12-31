@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Talks &amp; Community | Prakhar Kaushik</title>
     <meta name="description" content="Talks, leadership, community work, and press coverage for Prakhar Kaushik.">
@@ -13,32 +14,34 @@
     <meta property="og:url" content="https://toshi2k2.github.io/misc/">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://toshi2k2.github.io/misc/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/research.css?v=academic-20261220b">
+    <link rel="preload" href="/assets/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/research.css?v=20261230">
     <link rel="icon" href="/assets/img/coaster.png" type="image/png" sizes="192x192">
+    <script src="/assets/js/theme-toggle.js?v=20261230"></script>
+    <script src="/assets/js/reader.js?v=20261230" defer></script>
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="top">
-      <div class="container nav-wrap">
-        <a class="site-title" href="/">Prakhar Kaushik</a>
-        <nav class="site-nav" aria-label="Primary">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="site-title" href="/" aria-label="Prakhar Kaushik, home">Prakhar Kaushik</a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/publications/">Publications</a></li>
             <li><a href="/research/">Research</a></li>
+            <li><a href="/publications/">Publications</a></li>
             <li><a href="/misc/" aria-current="page">Talks</a></li>
             <li><a href="/news/">News</a></li>
+            <li><a href="/cv/">CV</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
-        <div class="utility-links" aria-label="Secondary">
-          <a href="/cv/">CV</a>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
-            <span class="theme-toggle-label" data-theme-label>Light</span>
+        <div class="utility-links">
+          <button type="button" data-search-open aria-label="Search site" aria-keyshortcuts="/" hidden>Search</button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+            <span data-theme-label>Light</span>
           </button>
+          <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
         </div>
       </div>
     </header>
@@ -46,82 +49,76 @@
     <main id="main" class="container">
       <header class="page-header">
         <h1>Talks &amp; community</h1>
-        <nav class="misc-jump-links" aria-label="Jump to miscellaneous sections">
-          <a href="#talks">Talks</a>
-          <a href="#leadership">Leadership</a>
-          <a href="#press">Press</a>
-        </nav>
+        <p>Selected <a href="#talks">talks</a>, <a href="#leadership">community work</a>, and <a href="#press">press coverage</a>.</p>
       </header>
 
       <section class="section misc-section" id="talks">
-        <h2>Talks</h2>
-        <p class="lede">Selected invited, conference, and workshop talks.</p>
 
         <div class="talk-section">
-          <h3>Invited research talks</h3>
+          <h2>Invited research talks</h2>
           <ul class="talk-list">
-            <li class="talk-item">
+            <li class="talk-item" id="talk-dlct">
               <a class="talk-title" href="https://toshi2k2.github.io/unisub/">The Universal Weight Subspace Hypothesis</a>
               <span class="talk-meta"><a href="https://mlcollective.org/dlct/">ML Collective · Deep Learning: Classics and Trends (DLCT)</a> &middot; <time datetime="2027-01-08">January 8, 2027</time></span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-apple-multimodal">
               <span class="talk-title">Tech talk</span>
               <span class="talk-meta">Apple Multimodal AI &middot; September 14, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-honda">
               <span class="talk-title">Research presentation</span>
               <span class="talk-meta">Honda Research Institute USA &middot; August 31, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-apple">
               <span class="talk-title">Research talk</span>
               <span class="talk-meta">Apple &middot; August 25, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-brown">
               <span class="talk-title">Toward Human-Like Visual Intelligence: From 3D Parts to Universal Weight Subspaces</span>
               <span class="talk-meta">Thomas Serre Lab, Brown University &middot; August 12, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-mit-sur">
               <span class="talk-title">Of 3D Parts and Universal Weights: What Natural Vision and Learning Can Teach Machines</span>
               <span class="talk-meta">Sur Lab / Brain and Cognitive Sciences, MIT &middot; August 6, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-princeton">
               <a class="talk-title" href="https://vertaix.princeton.edu/" rel="external noopener" target="_blank">Research talk</a>
               <span class="talk-meta">Vertaix, Princeton University &middot; July 21, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-cmu">
               <span class="talk-title">Research talk</span>
               <span class="talk-meta">Fernando De La Torre's group, Carnegie Mellon University &middot; June 26, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-caltech">
               <span class="talk-title">Of 3D Parts and Universal Weight Subspaces</span>
               <span class="talk-meta">Anima Anandkumar Lab, Caltech &middot; April 7, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-tufts">
               <span class="talk-title">The Universal Weight Subspace Hypothesis and its implications</span>
               <span class="talk-meta">Levin Lab, Tufts University &middot; January 13, 2026</span>
             </li>
             <!-- These additional 2026 talks are speaker-confirmed; exact dates are not yet recorded. -->
-            <li class="talk-item">
+            <li class="talk-item" id="talk-mit">
               <span class="talk-title">Research talk</span>
               <span class="talk-meta">Massachusetts Institute of Technology &middot; 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-prime-video">
               <span class="talk-title">Research talk</span>
               <span class="talk-meta">Amazon Prime Video &middot; 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-samsung">
               <span class="talk-title">Research talk</span>
               <span class="talk-meta">Samsung Research &middot; 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-amazon-agi">
               <span class="talk-title">Research talk</span>
               <span class="talk-meta">Amazon AGI &middot; 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-jhu-cognitive">
               <span class="talk-title">Human-like Perception and Learning in Modern AI Systems</span>
               <span class="talk-meta">JHU Cognitive Neuroscience and Deep Learning Group &middot; February 2025</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-aiem">
               <a class="talk-title" href="https://toshi2k2.github.io/adaptbycomp/" rel="external noopener" target="_blank">Adapt by Comparison for 3D Domain Adaptation</a>
               <span class="talk-meta">AIEM Lab, Johns Hopkins University &middot; April 2024</span>
             </li>
@@ -129,13 +126,13 @@
         </div>
 
         <div class="talk-section">
-          <h3>Conference talks</h3>
+          <h2 id="conferences">Conference talks</h2>
           <ul class="talk-list">
-            <li class="talk-item">
+            <li class="talk-item" id="talk-lens">
               <span class="talk-title">WACV LENS spotlight presentation</span>
               <span class="talk-meta">WACV LENS Workshop &middot; March 7, 2026</span>
             </li>
-            <li class="talk-item">
+            <li class="talk-item" id="talk-cvpr">
               <span class="talk-title">CVPR Workshops oral presentations</span>
               <span class="talk-meta">Computer Vision and Pattern Recognition Workshops &middot; 2025</span>
             </li>
@@ -143,9 +140,9 @@
         </div>
 
         <div class="talk-section">
-          <h3>Workshops / panels</h3>
+          <h2 id="workshops">Workshops and panels</h2>
           <ul class="talk-list">
-            <li class="talk-item">
+            <li class="talk-item" id="talk-neurips">
               <a class="talk-title" href="https://arxiv.org/abs/2102.11343" rel="external noopener" target="_blank">Understanding Catastrophic Forgetting and Remembering in Continual Learning</a>
               <span class="talk-meta">NeurIPS Meta-Learning Workshop &middot; 2021</span>
             </li>
@@ -154,7 +151,7 @@
       </section>
 
       <section class="section misc-section" id="leadership">
-        <h2>Leadership &amp; Community</h2>
+        <h2>Leadership &amp; community</h2>
         <p class="lede">Mentorship, student advocacy, and community building around research.</p>
         <div class="misc-leadership-card">
           <p>I was selected for the <a href="https://eccv.ecva.net/Conferences/2026/CallForDoctoralConsortium">ECCV 2026 Doctoral Consortium</a> and took part in the meeting in Malmö, Sweden, in September 2026.</p>
@@ -165,7 +162,7 @@
       </section>
 
       <section class="section misc-section" id="press">
-        <h2>Press &amp; Coverage</h2>
+        <h2>Press &amp; coverage</h2>
         <p class="lede">Selected external coverage and updates on my research.</p>
         <div class="press-layout">
           <div>
@@ -217,9 +214,24 @@
       </section>
     </main>
 
+    <aside class="margin">
+      <nav aria-label="On this page" class="contents">
+        <h2>On this page</h2>
+        <a href="#talks">Invited talks</a>
+        <a href="#conferences">Conferences</a>
+        <a href="#workshops">Workshops</a>
+        <a href="#leadership">Community</a>
+        <a href="#press">Press &amp; coverage</a>
+      </nav>
+    </aside>
+
     <footer class="footer">
-      <div class="container"><span>© 2026 Prakhar Kaushik</span><a href="#top">Back to top ↑</a></div>
+      <div class="container">
+        <span>© 2026 Prakhar Kaushik</span>
+        <a href="/projects/">Projects</a>
+        <a href="/repositories/">Code</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
-    <script src="/assets/js/theme-toggle.js" defer></script>
   </body>
 </html>

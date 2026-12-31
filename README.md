@@ -1,8 +1,11 @@
 # Prakhar Kaushik — Research Website
 
 This repository contains a static, GitHub Pages–compatible personal research website.
-The site is mostly plain HTML + a single shared stylesheet, with a small amount of
-JavaScript for a light/dark theme toggle and publication BibTeX viewer.
+The site uses static HTML, one shared layout stylesheet and plain JavaScript.
+The reading column, illustrated navigation, suggested reading and margin links draw
+on [TurnTrout’s Welcome page](https://turntrout.com/welcome). The site uses the
+author’s coaster illustration, its own ornamental initial and self-hosted
+EB Garamond. See `assets/fonts/eb-garamond-OFL.txt` for the SIL license.
 
 The research profile bridges **cognitive AI and NeuroAI** with **3D computer
 vision, computer graphics, continual learning, interpretability, and reasoning**.
@@ -25,15 +28,19 @@ research. Do not equate independent thinking with absence of institutional suppo
 
 ## Structure
 
-- `index.html` — Research profile, highlights, selected publications, research themes and talks.
-- `research/index.html` — Research stack + ideas.
+- `index.html` — Research profile, Start here reading list, highlights, selected publications, research themes and talks.
+- `research/index.html` — Research directions, contributions and roadmap.
 - `publications/index.html` — Publications with thematic/chronological toggle + BibTeX modal.
 - `misc/index.html` — Talks, community and press, linked as Talks in the header.
 - `contact/index.html` — Contact information.
-- `roadmap/index.html`, `talks/index.html`, `leadership/index.html`, and
+- `flagship/index.html`, `roadmap/index.html`, `talks/index.html`, `leadership/index.html`, and
   `press/index.html` — Compatibility routes to the consolidated sections.
 - `assets/css/research.css` — Main stylesheet for all updated pages.
-- `assets/js/theme-toggle.js` — Light/dark theme toggle logic.
+- `projects/index.html` and `repositories/index.html` — Demos and research code.
+- `404.html` — Missing-page navigation and search.
+- `assets/js/reader.js` — Responsive navigation, search and paper previews.
+- `assets/js/theme-toggle.js` — Light/dark preference, applied in the document head.
+- `assets/js/legacy-theme-shim.js` — Shared navigation and theme for archived posts.
 - `assets/js/site-news.js` — Renders homepage news from JSON with a static fallback.
 - `assets/data/news.json` — Easy-to-edit homepage news/update feed.
 - `assets/bibliography/your_paper.bib` — BibTeX source for publications.
@@ -44,13 +51,29 @@ research. Do not equate independent thinking with absence of institutional suppo
 
 ## Local Preview
 
-The site is static. You can open `index.html` directly, or run a local server:
+Serve the repository root over HTTP so root-relative links, media, search and
+the bibliography resolve correctly.
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://127.0.0.1:8000/`.
+
+## Navigation and search
+
+Use **Search** or press `/` outside a text field. Arrow keys move between results,
+Enter follows the selection and Escape closes the dialog. The browser reads the
+four same-origin collections on demand and caches them for the current page.
+Search uses the chronological paper cards, research sections, talks, and news.
+The main pages are also listed in `reader.js`. No search service or build step is needed.
+
+Keep stable, unique IDs on each chronological `.pub-item`, research `.stack-card`,
+`.talk-item` and archived `.news-item`. Use the same IDs for links such as
+`/publications/#honeycomb-surfels`. Only the chronological copy gets the ID.
+On the homepage, paper links in **Start here** show a summary on hover or keyboard
+focus. Update `.margin .contents` when adding a year or a major section. On narrow
+screens, these links move into a disclosure below the page introduction.
 
 ## Editing Guide
 
@@ -79,7 +102,7 @@ Steps:
 2) `links` is optional; use it for extra related project/paper links on the same news item.
 3) Use absolute `https://...` URLs for external links. The renderer automatically adds safe external-link attributes.
 4) Use `YYYY-MM-DD` for verified dates, or `YYYY-MM` when only the month is known; do not invent a day for sorting. The feed sorts these strings in descending order.
-5) Add the entry to `news/index.html`. The homepage shows the four newest
+5) Add the entry to `news/index.html` with a stable ID such as `news-dlct`. The homepage shows the four newest
    items without `"archiveOnly": true`. Use that flag for archive entries that
    should stay off the homepage. Mirror the four highlights in `index.html`.
 
@@ -103,9 +126,9 @@ Steps:
    must match the `data-bibtex-key` used in the HTML.
 
 2) Add one publication card to the chronological section under the correct
-   year. Assign every relevant theme a 1–100 editorial relevance score:
+   year. Add the year to the margin navigation if needed. Give each theme a score from 1 to 100.
    ```html
-   <article class="pub-item"
+   <article id="short-paper-name" class="pub-item"
             data-pub-theme-scores="efficient:98 explainable-ai:88">
    ```
    Available theme keys are `efficient`, `3d`, `perception`,
@@ -143,7 +166,7 @@ Steps:
 
 4) Optional thumbnail image:
    - Add an image to `assets/img/publications/`.
-   - Add a `<figure class="pub-media">` block in the card:
+   - Add `pub-item--media` to the article and put the figure before its heading.
      ```html
      <figure class="pub-media">
        <a class="pub-media-link" href="/assets/img/publications/your_image.png">
@@ -163,11 +186,10 @@ The BibTeX modal logic lives inside `publications/index.html`. It reads
 
 ### Publication videos
 
-The homepage highlights Honeycomb-Surfels, FurE, and Can These Views Be One
-Scene? with locally served videos. Previews have playback controls; the
-homepage and publication lists leave playback to the reader. Use `muted`, `playsinline`, and
-`preload="metadata"`, plus a descriptive `aria-label` and a poster when available.
-Keep canonical and static thematic publication copies consistent.
+The homepage and Projects page highlight Honeycomb-Surfels, FurE, Name That Part
+and Can These Views Be One Scene? with locally served videos. Keep controls,
+`muted`, `playsinline`, `preload="metadata"`, a descriptive `aria-label` and a
+poster frame. Keep the chronological and thematic publication copies consistent.
 
 - `assets/video/honeycomb-surfels-preview.mp4` (4,194,320 bytes): the kitchen
   novel-view render from the [Honeycomb-Surfels project](https://honeycomb-surfels.github.io/).
@@ -181,7 +203,10 @@ Keep canonical and static thematic publication copies consistent.
 - `assets/img/publications/fure-preview.webp` (248,026 bytes): the project's
   1920×1080 fox-wind poster, from `assets/images/fox-wind-poster.webp`.
 - `assets/video/can-these-views-gaussian-noise.mp4`: the existing multiview
-  consistency example; keep its current project and paper links.
+  consistency example. Its 780 × 196 poster is `can-these-views-preview.jpg` (40,765 bytes).
+- `assets/video/name-that-part-teaser.mp4` uses `name-that-part-preview.jpg`
+  (780 × 438, 15,447 bytes). Both stills are from the local MP4s and live under
+  `assets/img/publications/`.
 
 ### Invited talks
 
@@ -211,12 +236,12 @@ To update:
 1) Replace `assets/img/prof_pic.jpg` with a new image (same filename), or
 2) Update the `src` in `index.html` to a new file.
 
-Update the intrinsic width and height when replacing the file. Check the 3:4 desktop and square mobile crops.
+Update the intrinsic width and height when replacing the file. Check the oval desktop and phone crops.
 
 ### 4) Add/Change Social Media Links
 
 Update the `.profile-links` lists in `index.html` and `contact/index.html`.
-The shared header contains navigation, CV and the theme toggle.
+The shared header contains navigation, CV, search, the theme toggle and the mobile menu.
 
 Example:
 ```html
@@ -227,8 +252,8 @@ Example:
 Keep the theme toggle in the header’s `.utility-links` block.
 
 ```html
-<button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
-  <span class="theme-toggle-label" data-theme-label>Light</span>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+  <span data-theme-label>Light</span>
 </button>
 ```
 
@@ -249,8 +274,10 @@ html[data-theme="dark"] { ... }
 ## Adding a New Page
 
 1) Create a folder with an `index.html`, e.g., `newpage/index.html`.
-2) Copy the header/footer from an existing page.
-3) Add the new page to the nav list in every page header.
+2) Copy the head, header and footer of a current page and adjust its metadata.
+3) Add a page entry in `assets/js/reader.js`. Keep navigation consistent if adding
+   a primary link. The static links and full chronological bibliography remain
+   usable without JavaScript.
 
 ## Notes
 

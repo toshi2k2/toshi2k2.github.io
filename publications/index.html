@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>Publications | Prakhar Kaushik</title>
     <meta name="description" content="Publications in cognitive AI, 3D part-based understanding, continual learning, interpretable and explainable AI, and physics of AI.">
@@ -13,33 +14,34 @@
     <meta property="og:url" content="https://toshi2k2.github.io/publications/">
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="https://toshi2k2.github.io/publications/">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/research.css?v=academic-20261220b">
+    <link rel="preload" href="/assets/fonts/eb-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/css/research.css?v=20261230">
     <link rel="icon" href="/assets/img/coaster.png" type="image/png" sizes="192x192">
+    <script src="/assets/js/theme-toggle.js?v=20261230"></script>
+    <script src="/assets/js/reader.js?v=20261230" defer></script>
   </head>
-  <body class="publications-page">
+  <body id="top" class="publications-page">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="top">
-      <div class="container nav-wrap">
-        <a class="site-title" href="/">Prakhar Kaushik</a>
-        <nav class="site-nav" aria-label="Primary">
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="site-title" href="/" aria-label="Prakhar Kaushik, home">Prakhar Kaushik</a>
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
           <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/publications/" aria-current="page">Publications</a></li>
             <li><a href="/research/">Research</a></li>
+            <li><a href="/publications/" aria-current="page">Publications</a></li>
             <li><a href="/misc/">Talks</a></li>
             <li><a href="/news/">News</a></li>
+            <li><a href="/cv/">CV</a></li>
             <li><a href="/contact/">Contact</a></li>
           </ul>
         </nav>
-        <div class="utility-links" aria-label="Secondary">
-          <a href="/cv/">CV</a>
-          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
-            <span class="theme-toggle-label" data-theme-label>Light</span>
+        <div class="utility-links">
+          <button type="button" data-search-open aria-label="Search site" aria-keyshortcuts="/" hidden>Search</button>
+          <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode" aria-pressed="false" hidden>
+            <span data-theme-label>Light</span>
           </button>
-
+          <button type="button" class="menu-toggle" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
         </div>
       </div>
     </header>
@@ -49,9 +51,9 @@
         <h1>Publications</h1>
         <p>Browse by year or topic, or see my full list on <a href="https://scholar.google.com/citations?user=GXJRSLQAAAAJ" rel="external noopener" target="_blank">Google Scholar</a>.</p>
         <p class="pub-author-note">Display order can differ from citation order. Please cite each paper as published. <span aria-hidden="true">*</span><span class="sr-only">Asterisk indicates</span> equal contribution. <span aria-hidden="true">&dagger;</span><span class="sr-only">Dagger indicates</span> co-last authorship.</p>
-        <form class="pub-discovery" role="search" aria-label="Search and filter publications" onsubmit="return false;">
-          <label class="sr-only" for="pub-search">Find papers by idea, venue, or method</label>
-          <input id="pub-search" type="search" data-pub-search placeholder="Search by topic, title, or venue" autocomplete="off">
+        <form class="pub-discovery" hidden role="search" aria-label="Search and filter publications" onsubmit="return false;">
+          <label class="sr-only" for="pub-search">Find papers by title, author, topic, or venue</label>
+          <input id="pub-search" type="search" data-pub-search placeholder="Search by title, author, topic, or venue" autocomplete="off">
           <div class="pub-filter-bar" role="group" aria-label="Publication filters">
             <button type="button" data-pub-filter="all" aria-pressed="true">All</button>
             <button type="button" data-pub-filter="efficient" aria-pressed="false">Efficient Learning</button>
@@ -65,7 +67,7 @@
           </div>
           <p class="pub-result-count" data-pub-count aria-live="polite">Showing all papers.</p>
         </form>
-        <div class="toggle-bar" role="group" aria-label="Publication view">
+        <div class="toggle-bar" hidden role="group" aria-label="Publication view">
           <button class="toggle-button" type="button" data-view="chronological" aria-pressed="true">By year</button>
           <button class="toggle-button" type="button" data-view="thematic" aria-pressed="false">By topic</button>
         </div>
@@ -316,7 +318,7 @@
 
           <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:98 perception:85 explainable-ai:94 robustness:98" data-theme-match="98">
             <figure class="pub-media">
-              <video src="/assets/video/can-these-views-gaussian-noise.mp4" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
+              <video src="/assets/video/can-these-views-gaussian-noise.mp4" poster="/assets/img/publications/can-these-views-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</a></h3>
             <p class="pub-theme-match" aria-label="Estimated theme matching probability: 98 percent"><span>Theme match</span><strong>98%</strong></p>
@@ -339,7 +341,7 @@
 
           <article class="pub-item pub-item--media" data-pub-theme-scores="3d:97 perception:98 explainable-ai:92" data-theme-match="97">
             <figure class="pub-media">
-              <video src="/assets/video/name-that-part-teaser.mp4" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
+              <video src="/assets/video/name-that-part-teaser.mp4" poster="/assets/img/publications/name-that-part-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Name That Part: 3D Part Segmentation and Naming</a></h3>
             <p class="pub-theme-match" aria-label="Estimated theme matching probability: 97 percent"><span>Theme match</span><strong>97%</strong></p>
@@ -548,7 +550,7 @@
 
           <article class="pub-item pub-item--media" data-pub-theme-scores="3d:97 perception:98 explainable-ai:92" data-theme-match="98">
             <figure class="pub-media">
-              <video src="/assets/video/name-that-part-teaser.mp4" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
+              <video src="/assets/video/name-that-part-teaser.mp4" poster="/assets/img/publications/name-that-part-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Name That Part: 3D Part Segmentation and Naming</a></h3>
             <p class="pub-theme-match" aria-label="Estimated theme matching probability: 98 percent"><span>Theme match</span><strong>98%</strong></p>
@@ -767,7 +769,7 @@
 
           <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:98 perception:85 explainable-ai:94 robustness:98" data-theme-match="85">
             <figure class="pub-media">
-              <video src="/assets/video/can-these-views-gaussian-noise.mp4" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
+              <video src="/assets/video/can-these-views-gaussian-noise.mp4" poster="/assets/img/publications/can-these-views-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</a></h3>
             <p class="pub-theme-match" aria-label="Estimated theme matching probability: 85 percent"><span>Theme match</span><strong>85%</strong></p>
@@ -916,7 +918,7 @@
 
           <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:98 perception:85 explainable-ai:94 robustness:98" data-theme-match="94">
             <figure class="pub-media">
-              <video src="/assets/video/can-these-views-gaussian-noise.mp4" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
+              <video src="/assets/video/can-these-views-gaussian-noise.mp4" poster="/assets/img/publications/can-these-views-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</a></h3>
             <p class="pub-theme-match" aria-label="Estimated theme matching probability: 94 percent"><span>Theme match</span><strong>94%</strong></p>
@@ -939,7 +941,7 @@
 
           <article class="pub-item pub-item--media" data-pub-theme-scores="3d:97 perception:98 explainable-ai:92" data-theme-match="92">
             <figure class="pub-media">
-              <video src="/assets/video/name-that-part-teaser.mp4" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
+              <video src="/assets/video/name-that-part-teaser.mp4" poster="/assets/img/publications/name-that-part-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Name That Part: 3D Part Segmentation and Naming</a></h3>
             <p class="pub-theme-match" aria-label="Estimated theme matching probability: 92 percent"><span>Theme match</span><strong>92%</strong></p>
@@ -1133,7 +1135,7 @@
 
           <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:98 perception:85 explainable-ai:94 robustness:98" data-theme-match="98">
             <figure class="pub-media">
-              <video src="/assets/video/can-these-views-gaussian-noise.mp4" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
+              <video src="/assets/video/can-these-views-gaussian-noise.mp4" poster="/assets/img/publications/can-these-views-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</a></h3>
             <p class="pub-theme-match" aria-label="Estimated theme matching probability: 98 percent"><span>Theme match</span><strong>98%</strong></p>
@@ -1442,10 +1444,10 @@
       </div>
 
       <div id="pub-chronological">
-        <section class="publication-section">
+        <section class="publication-section" id="year-2027">
           <h2>2027</h2>
 
-          <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:99 efficient:98">
+          <article id="honeycomb-surfels" class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:99 efficient:98">
             <figure class="pub-media">
               <video src="/assets/video/honeycomb-surfels-preview.mp4" poster="/assets/img/publications/honeycomb-surfels-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Honeycomb-Surfels novel-view rendering of a kitchen scene"></video>
             </figure>
@@ -1464,9 +1466,9 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:98 perception:85 explainable-ai:94 robustness:98">
+          <article id="can-these-views" class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="3d:98 perception:85 explainable-ai:94 robustness:98">
             <figure class="pub-media">
-              <video src="/assets/video/can-these-views-gaussian-noise.mp4" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
+              <video src="/assets/video/can-these-views-gaussian-noise.mp4" poster="/assets/img/publications/can-these-views-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Hallucinated 3D geometry from Gaussian noise"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://mvp18.github.io/3d-consistency-metrics/" rel="external noopener" target="_blank">Can These Views Be One Scene? Evaluating Multiview 3D Consistency when 3D Foundation Models Hallucinate</a></h3>
             <p class="pub-authors"><strong>Prakhar Kaushik*</strong>, Soumava Paul*, Alan Yuille</p>
@@ -1487,10 +1489,10 @@
           </article>
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2026">
           <h2>2026</h2>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:99 perception:90 generative:88">
+          <article id="fure" class="pub-item pub-item--media" data-pub-theme-scores="3d:99 perception:90 generative:88">
             <figure class="pub-media">
               <video src="/assets/video/fure-preview.mp4" poster="/assets/img/publications/fure-preview.webp" controls muted loop playsinline preload="metadata" aria-label="FurE reconstructed fox with individual fur strands moving in the wind"></video>
             </figure>
@@ -1509,7 +1511,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="efficient:99 explainable-ai:90">
+          <article id="share" class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="efficient:99 explainable-ai:90">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/share-paper-figure.jpg">
                 <img src="/assets/img/publications/share-paper-figure.jpg" alt="Share continual adaptation and merging method from the paper" loading="lazy">
@@ -1534,7 +1536,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="perception:99 explainable-ai:98">
+          <article id="perceptual-taxonomy" class="pub-item pub-item--media pub-item--accepted" data-pub-theme-scores="perception:99 explainable-ai:98">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/perceptual-taxonomy-shield.jpg">
                 <img src="/assets/img/publications/perceptual-taxonomy-shield.jpg" alt="Preview image for Perceptual Taxonomy cross-property reasoning" loading="lazy">
@@ -1559,9 +1561,9 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:97 perception:98 explainable-ai:92">
+          <article id="name-that-part" class="pub-item pub-item--media" data-pub-theme-scores="3d:97 perception:98 explainable-ai:92">
             <figure class="pub-media">
-              <video src="/assets/video/name-that-part-teaser.mp4" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
+              <video src="/assets/video/name-that-part-teaser.mp4" poster="/assets/img/publications/name-that-part-preview.jpg" controls muted loop playsinline preload="metadata" aria-label="Name That Part 3D part segmentation and naming teaser"></video>
             </figure>
             <h3><a class="pub-title-link" href="https://name-that-part.github.io/" rel="external noopener" target="_blank">Name That Part: 3D Part Segmentation and Naming</a></h3>
             <p class="pub-authors"><strong>Prakhar Kaushik*</strong>, Soumava Paul*, Ankit Vaidya, Anand Bhattad, Alan Yuille</p>
@@ -1580,10 +1582,10 @@
           </article>
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2025">
           <h2>2025</h2>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="efficient:95 explainable-ai:99">
+          <article id="unisub" class="pub-item pub-item--media" data-pub-theme-scores="efficient:95 explainable-ai:99">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/unisub_mainfig.png">
                 <img src="/assets/img/spotlight/unisub_thumb.jpg" alt="Preview image for The Universal Weight Subspace Hypothesis" loading="lazy">
@@ -1604,7 +1606,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:95 perception:92 robustness:97 generative:76">
+          <article id="scaling-3d" class="pub-item pub-item--media" data-pub-theme-scores="3d:95 perception:92 robustness:97 generative:76">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/3dcomp.png">
                 <img src="/assets/img/publications/3dcomp.png" alt="Preview image for Scaling 3D Compositional Models" loading="lazy">
@@ -1625,7 +1627,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:92 generative:99">
+          <article id="tridiff-4d" class="pub-item pub-item--media" data-pub-theme-scores="3d:92 generative:99">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/tridiff-paper-figure.jpg">
                 <img src="/assets/img/publications/tridiff-paper-figure.jpg" alt="Generated animated character examples from the TriDiff-4D paper" loading="lazy">
@@ -1645,7 +1647,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:94 perception:86 robustness:91 generative:97">
+          <article id="gaussian-scenes" class="pub-item pub-item--media" data-pub-theme-scores="3d:94 perception:86 robustness:91 generative:97">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/gs2.png">
                 <img src="/assets/img/spotlight/gaussian_scenes_thumb.jpg" alt="Preview image for Gaussian Scenes" loading="lazy">
@@ -1667,7 +1669,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="generative:98">
+          <article id="prompt-detailing" class="pub-item pub-item--media" data-pub-theme-scores="generative:98">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/scope-paper-figure.jpg">
                 <img src="/assets/img/publications/scope-paper-figure.jpg" alt="Baseline and SCoPE text-to-image alignment examples from the paper" loading="lazy">
@@ -1691,7 +1693,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="efficient:98 explainable-ai:88">
+          <article id="eigenlorax" class="pub-item pub-item--media" data-pub-theme-scores="efficient:98 explainable-ai:88">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/elorax.jpg">
                 <img src="/assets/img/spotlight/eigenlorax_thumb.jpg" alt="Preview image for EigenLoRAx" loading="lazy">
@@ -1719,10 +1721,10 @@
 
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2024">
           <h2>2024</h2>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="efficient:92 3d:90 perception:87 robustness:93">
+          <article id="inemo" class="pub-item pub-item--media" data-pub-theme-scores="efficient:92 3d:90 perception:87 robustness:93">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/inemo-paper-figure.jpg">
                 <img src="/assets/img/publications/inemo-paper-figure.jpg" alt="Incremental neural mesh model pipeline from the iNeMo paper" loading="lazy">
@@ -1744,7 +1746,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:85 perception:94 domain-adaptation:98 explainable-ai:80">
+          <article id="synthetic-animals" class="pub-item pub-item--media" data-pub-theme-scores="3d:85 perception:94 domain-adaptation:98 explainable-ai:80">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/synthetic-parts-paper-figure.jpg">
                 <img src="/assets/img/publications/synthetic-parts-paper-figure.jpg" alt="Synthetic and real animal part segmentation examples from the paper" loading="lazy">
@@ -1766,7 +1768,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:93 perception:89 domain-adaptation:99 robustness:95">
+          <article id="adapt-by-comparison" class="pub-item pub-item--media" data-pub-theme-scores="3d:93 perception:89 domain-adaptation:99 robustness:95">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/poseuda.jpg">
                 <img src="/assets/img/publications/poseuda.jpg" alt="Preview image for Source-Free and Image-Only Unsupervised Domain Adaptation" loading="lazy">
@@ -1788,7 +1790,7 @@
             </details>
           </article>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="perception:88 domain-adaptation:96 explainable-ai:83 robustness:99 generative:91">
+          <article id="bayesian-ood" class="pub-item pub-item--media" data-pub-theme-scores="perception:88 domain-adaptation:96 explainable-ai:83 robustness:99 generative:91">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/ugt.jpeg">
                 <img src="/assets/img/publications/ugt.jpeg" alt="Preview image for A Bayesian Approach to OOD Robustness" loading="lazy">
@@ -1812,10 +1814,10 @@
           </article>
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2023">
           <h2>2023</h2>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="3d:96 perception:96">
+          <article id="animal3d" class="pub-item pub-item--media" data-pub-theme-scores="3d:96 perception:96">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/animal3d-paper-figure.jpg">
                 <img src="/assets/img/publications/animal3d-paper-figure.jpg" alt="Animal3D dataset examples and reconstructed animal shapes from the paper" loading="lazy">
@@ -1838,10 +1840,10 @@
           </article>
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2021">
           <h2>2021</h2>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="efficient:96 explainable-ai:91">
+          <article id="catastrophic-remembering" class="pub-item pub-item--media" data-pub-theme-scores="efficient:96 explainable-ai:91">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/forgetting-paper-figure.jpg">
                 <img src="/assets/img/publications/forgetting-paper-figure.jpg" alt="Task inference accuracy matrix from the continual learning paper" loading="lazy">
@@ -1864,10 +1866,10 @@
           </article>
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2020">
           <h2>2020</h2>
 
-          <article class="pub-item pub-item--media" data-pub-theme-scores="efficient:97 explainable-ai:86">
+          <article id="adaptive-neural-connections" class="pub-item pub-item--media" data-pub-theme-scores="efficient:97 explainable-ai:86">
             <figure class="pub-media">
               <a class="pub-media-link" href="/assets/img/publications/adaptive-paper-figure.jpg">
                 <img src="/assets/img/publications/adaptive-paper-figure.jpg" alt="Learned adaptive neural connection kernels from the paper" loading="lazy">
@@ -1889,10 +1891,10 @@
           </article>
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2019">
           <h2>2019</h2>
 
-          <article class="pub-item" data-pub-theme-scores="perception:91 security:96">
+          <article id="radar" class="pub-item" data-pub-theme-scores="perception:91 security:96">
             <h3><a class="pub-title-link" href="https://doi.org/10.1109/GlobalSIP45357.2019.8969161" rel="external noopener" target="_blank">Radar as a Security Measure - Real Time Neural Model based Human Detection and Behaviour Classification</a></h3>
             <p class="pub-authors"><strong>Prakhar Kaushik</strong></p>
             <p class="pub-meta"><span class="pub-venue">GlobalSIP 2019</span></p>
@@ -1909,10 +1911,10 @@
           </article>
         </section>
 
-        <section class="publication-section">
+        <section class="publication-section" id="year-2017">
           <h2>2017</h2>
 
-          <article class="pub-item" data-pub-theme-scores="security:94">
+          <article id="offline-navigation" class="pub-item" data-pub-theme-scores="security:94">
             <h3><a class="pub-title-link" href="https://www.scitepress.org/PublishedPapers/2017/64738/" rel="external noopener" target="_blank">An Offline Outdoor Navigation System with Full Privacy</a></h3>
             <p class="pub-authors"><strong>Prakhar Kaushik</strong>, Vishal Saraswat, Francesco Buccafurri</p>
             <p class="pub-meta"><span class="pub-venue">WINSYS 2017</span></p>
@@ -1928,7 +1930,7 @@
             </details>
           </article>
 
-          <article class="pub-item" data-pub-theme-scores="security:99">
+          <article id="timing-analysis" class="pub-item" data-pub-theme-scores="security:99">
             <h3><a class="pub-title-link" href="https://doi.org/10.1109/ICRITO.2017.8342471" rel="external noopener" target="_blank">Timing Attack Analysis on AES on Modern Processors</a></h3>
             <p class="pub-authors"><strong>Prakhar Kaushik</strong>, Rana Majumdar</p>
             <p class="pub-meta"><span class="pub-venue">ICRITO 2017</span></p>
@@ -1948,9 +1950,24 @@
       <p class="pub-no-results is-hidden" data-pub-empty>No matching publications. Try a broader term or switch filters.</p>
     </main>
 
+    <aside class="margin">
+      <nav aria-label="By year" class="contents">
+        <h2>By year</h2>
+        <a href="#year-2027">2027</a>
+        <a href="#year-2026">2026</a>
+        <a href="#year-2025">2025</a>
+        <a href="#year-2024">2024</a>
+        <a href="#year-2023">2023</a>
+        <a href="#year-2021">2021</a>
+        <a href="#year-2020">2020</a>
+        <a href="#year-2019">2019</a>
+        <a href="#year-2017">2017</a>
+      </nav>
+    </aside>
+
     <dialog class="img-dialog" aria-label="Publication image preview">
       <button class="img-dialog-close" type="button">Close</button>
-      <img src="" alt="Publication image preview">
+      <img alt="Publication image preview">
     </dialog>
 
     <dialog class="bibtex-dialog" aria-label="BibTeX entry">
@@ -1967,11 +1984,17 @@
     </dialog>
 
     <footer class="footer">
-      <div class="container"><span>© 2026 Prakhar Kaushik</span><a href="#top">Back to top ↑</a></div>
+      <div class="container">
+        <span>© 2026 Prakhar Kaushik</span>
+        <a href="/projects/">Projects</a>
+        <a href="/repositories/">Code</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
-    <script src="/assets/js/publication-filters.js?v=20261028-papers"></script>
+    <script src="/assets/js/publication-filters.js?v=20261230"></script>
     <script>
       (function () {
+        document.querySelector(".toggle-bar").hidden = false;
         var buttons = document.querySelectorAll(".toggle-button");
         var thematic = document.getElementById("pub-thematic");
         var chronological = document.getElementById("pub-chronological");
@@ -2174,6 +2197,5 @@
         });
       })();
     </script>
-    <script src="/assets/js/theme-toggle.js" defer></script>
   </body>
 </html>
